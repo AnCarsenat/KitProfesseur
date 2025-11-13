@@ -1,0 +1,14 @@
+INSTRUCTIONS
+(par Antoine Carsenat)
+
+Bonjour,
+Ce petit logiciel vous permet d’installer rapidement une sélection d’outils gratuits et fiables pour gagner du temps dans votre travail quotidien.
+(bloqueur de pubs, VLC, 7-Zip, PDF24, etc.).
+
+- Lancez le fichier outil_automatique.bat
+
+- Choisissez l’option qui vous intéresse dans le menu
+Suivez les instructions affichées à l’écran
+
+
+En utilisant ce logiciel, j’accepte la suivante charte situé dans le même dossier : CHARTE.txt

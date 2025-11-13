@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extensions essentielles pour professeurs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .extensions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .extension-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .extension-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .extension-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .extension-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .ublock .extension-icon { background: #c41230; }
+        .darkreader .extension-icon { background: #1a1a1a; }
+        .downthem .extension-icon { background: #4CAF50; }
+        .ruffle .extension-icon { background: #ff6b35; }
+        .mediadownloader .extension-icon { background: #ff4757; }
+
+        .extension-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .extension-subtitle {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .extension-description {
+            margin: 15px 0;
+            color: #555;
+        }
+
+        .benefits {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .benefits h4 {
+            color: #27ae60;
+            margin-bottom: 10px;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .benefits li {
+            padding: 3px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .benefits li:before {
+            content: "✓";
+            color: #27ae60;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .install-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .install-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chrome-btn {
+            background: linear-gradient(45deg, #4285f4, #34a853);
+            color: white;
+        }
+
+        .firefox-btn {
+            background: linear-gradient(45deg, #ff9500, #ff6611);
+            color: white;
+        }
+
+        .edge-btn {
+            background: linear-gradient(45deg, #0078d4, #1ba1e2);
+            color: white;
+        }
+
+        .install-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .warning-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .warning-section h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .installation-guide {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .installation-guide h3 {
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .footer {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .footer h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .extensions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .install-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Extensions Essentielles pour Professeurs</h1>
+            <p>Améliorez votre navigation et gagnez du temps au quotidien</p>
+        </div>
+
+        <div class="extensions-grid">
+            <!-- uBlock Origin -->
+            <div class="extension-card ublock">
+                <div class="extension-header">
+                    <div class="extension-icon">uB</div>
+                    <div>
+                        <div class="extension-title">uBlock Origin</div>
+                        <div class="extension-subtitle">Bloqueur de publicités</div>
+                    </div>
+                </div>
+                <div class="extension-description">
+                    Le bloqueur de publicités le plus efficace et gratuit. Indispensable pour une navigation sereine sans publicités envahissantes.
+                </div>
+                <div class="benefits">
+                    <h4>Avantages :</h4>
+                    <ul>
+                        <li>Bloque toutes les publicités</li>
+                        <li>Navigation plus rapide</li>
+                        <li>Économise la bande passante</li>
+                        <li>Protège contre les trackers</li>
+                        <li>Gratuit et open source</li>
+                    </ul>
+                </div>
+                <div class="install-buttons">
+                    <a href="https://chrome.google.com/webstore/detail/ublock-origin/cjpalhdlnbpafiamejdnhcphjbkeiagm" class="install-btn chrome-btn" target="_blank">
+                        Chrome
+                    </a>
+                    <a href="https://addons.mozilla.org/fr/firefox/addon/ublock-origin/" class="install-btn firefox-btn" target="_blank">
+                        Firefox
+                    </a>
+                    <a href="https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak" class="install-btn edge-btn" target="_blank">
+                        Edge
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dark Reader -->
+            <div class="extension-card darkreader">
+                <div class="extension-header">
+                    <div class="extension-icon">🌙</div>
+                    <div>
+                        <div class="extension-title">Dark Reader</div>
+                        <div class="extension-subtitle">Mode sombre universel</div>
+                    </div>
+                </div>
+                <div class="extension-description">
+                    Transforme automatiquement tous les sites web en mode sombre. Parfait pour les longues sessions de travail et préserve vos yeux.
+                </div>
+                <div class="benefits">
+                    <h4>Avantages :</h4>
+                    <ul>
+                        <li>Réduit la fatigue oculaire</li>
+                        <li>Économise la batterie</li>
+                        <li>Meilleur confort nocturne</li>
+                        <li>Fonctionne sur tous les sites</li>
+                        <li>Personnalisable</li>
+                    </ul>
+                </div>
+                <div class="install-buttons">
+                    <a href="https://chrome.google.com/webstore/detail/dark-reader/eimadpbcbfnmbkopoojfekhnkhdbieeh" class="install-btn chrome-btn" target="_blank">
+                        Chrome
+                    </a>
+                    <a href="https://addons.mozilla.org/fr/firefox/addon/darkreader/" class="install-btn firefox-btn" target="_blank">
+                        Firefox
+                    </a>
+                    <a href="https://microsoftedge.microsoft.com/addons/detail/dark-reader/ifoakfbpdcdoeenechcleahebpibofpc" class="install-btn edge-btn" target="_blank">
+                        Edge
+                    </a>
+                </div>
+            </div>
+
+            <!-- DownThemAll -->
+            <div class="extension-card downthem">
+                <div class="extension-header">
+                    <div class="extension-icon">📥</div>
+                    <div>
+                        <div class="extension-title">DownThemAll</div>
+                        <div class="extension-subtitle">Gestionnaire de téléchargements</div>
+                    </div>
+                </div>
+                <div class="extension-description">
+                    Téléchargez facilement tous les fichiers d'une page web en un clic. Idéal pour récupérer des ressources pédagogiques.
+                </div>
+                <div class="benefits">
+                    <h4>Avantages :</h4>
+                    <ul>
+                        <li>Télécharge plusieurs fichiers simultanément</li>
+                        <li>Filtre par type de fichier</li>
+                        <li>Reprend les téléchargements interrompus</li>
+                        <li>Interface simple</li>
+                        <li>Gain de temps énorme</li>
+                    </ul>
+                </div>
+                <div class="install-buttons">
+                    <a href="https://chrome.google.com/webstore/detail/downthemall/nljkibfhlpcnanjgbnlnbjecgicbjkge" class="install-btn chrome-btn" target="_blank">
+                        Chrome
+                    </a>
+                    <a href="https://addons.mozilla.org/fr/firefox/addon/downthemall/" class="install-btn firefox-btn" target="_blank">
+                        Firefox
+                    </a>
+                </div>
+            </div>
+
+            <!-- Media Downloader -->
+            <div class="extension-card mediadownloader">
+                <div class="extension-header">
+                    <div class="extension-icon">📺</div>
+                    <div>
+                        <div class="extension-title">Media Downloader</div>
+                        <div class="extension-subtitle">Téléchargeur de vidéos</div>
+                    </div>
+                </div>
+                <div class="extension-description">
+                    Application desktop pour télécharger des vidéos depuis YouTube, Vimeo et autres plateformes. Parfait pour créer une bibliothèque de contenus éducatifs.
+                </div>
+                <div class="benefits">
+                    <h4>Avantages :</h4>
+                    <ul>
+                        <li>Télécharge depuis YouTube, Vimeo, etc.</li>
+                        <li>Plusieurs qualités disponibles</li>
+                        <li>Extraction audio en MP3</li>
+                        <li>Interface graphique simple</li>
+                        <li>Gratuit et open source</li>
+                    </ul>
+                </div>
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #ffc107;">
+                    <strong>⚖️ Important :</strong> Respectez les droits d'auteur ! Utilisez uniquement pour du contenu libre de droits ou à des fins éducatives conformément aux lois en vigueur.
+                </div>
+                <div class="install-buttons">
+                    <a href="https://github.com/mhogomchungu/media-downloader/releases/latest" class="install-btn" style="background: linear-gradient(45deg, #24292e, #586069); color: white;" target="_blank">
+                        Télécharger (.exe)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Ruffle -->
+            <div class="extension-card ruffle">
+                <div class="extension-header">
+                    <div class="extension-icon">🎮</div>
+                    <div>
+                        <div class="extension-title">Ruffle</div>
+                        <div class="extension-subtitle">Émulateur Flash</div>
+                    </div>
+                </div>
+                <div class="extension-description">
+                    Fait revivre le contenu Flash dans votre navigateur. Parfait pour accéder aux anciens jeux éducatifs et animations.
+                </div>
+                <div class="benefits">
+                    <h4>Avantages :</h4>
+                    <ul>
+                        <li>Accès aux anciens contenus Flash</li>
+                        <li>Jeux éducatifs fonctionnels</li>
+                        <li>Animations interactives</li>
+                        <li>Sécurisé et moderne</li>
+                        <li>Gratuit et open source</li>
+                    </ul>
+                </div>
+                <div class="install-buttons">
+                    <a href="https://chrome.google.com/webstore/detail/ruffle/donbcfbmhbcapadipfkeojnmajbakjdc" class="install-btn chrome-btn" target="_blank">
+                        Chrome
+                    </a>
+                    <a href="https://addons.mozilla.org/fr/firefox/addon/ruffle_rs/" class="install-btn firefox-btn" target="_blank">
+                        Firefox
+                    </a>
+                    <a href="https://microsoftedge.microsoft.com/addons/detail/ruffle/najdcfbmhbcapadipfkeojnmajbakjdc" class="install-btn edge-btn" target="_blank">
+                        Edge
+                    </a>
+                </div>
+            </div>
+
+            <!-- File transfer -->
+            <div class="extension-card file-transfer">
+                <div class="extension-header">
+                    <div class="extension-icon">📤</div>
+                    <div>
+                        <div class="extension-title">File Transfer</div>
+                        <div class="extension-subtitle">Transfert de fichiers sur réseau local</div>
+                    </div>
+                </div>
+                <div class="extension-description">
+                    Transférez facilement des fichiers entre appareils sur le même réseau local, sans besoin d'Internet.
+                </div>
+                <div class="benefits">
+                    <h4>Avantages :</h4>
+                    <ul>
+                        <li>Transfert rapide et sécurisé</li>
+                        <li>Fonctionne sans connexion Internet</li>
+                        <li>Compatible avec plusieurs appareils</li>
+                        <li>Interface simple et intuitive</li>
+                        <li>Gratuit et open source</li>
+                        <li>Écrit par un élève de Hoche</li>
+                    </ul>
+                </div>
+                <div class="install-buttons">
+                    <a href="https://github.com/AnCarsenat/FileTransferApp/releases/latest" class="install-btn" style="background: linear-gradient(45deg, #24292e, #586069); color: white;" target="_blank">
+                        Télécharger (.exe)
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-section">
+            <h3>⚠️ Site qui ne fonctionne pas ? (Cas rare)</h3>
+            <p><strong>Si une page web ne s'affiche pas correctement après avoir installé uBlock Origin :</strong></p>
+            <br>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>Cliquez sur l'icône uBlock Origin (bouclier rouge) en haut à droite de votre navigateur</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>Cliquez sur le gros bouton bleu pour désactiver uBlock sur ce site</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>Rechargez la page (F5 ou Ctrl+R)</div>
+            </div>
+            <br>
+            <p><em>Note : Ceci est très rare et ne concerne que quelques sites mal conçus. Dans 99% des cas, tout fonctionne parfaitement.</em></p>
+        </div>
+
+        <div class="installation-guide">
+            <h3>📖 Comment installer une extension manuellement</h3>
+            
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>Cliquez sur le bouton de téléchargement correspondant à votre navigateur ci-dessus</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>Sur la page qui s'ouvre, cliquez sur <strong>"Ajouter à Chrome"</strong>, <strong>"Ajouter à Firefox"</strong> ou <strong>"Obtenir"</strong> selon votre navigateur</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>Dans la popup de confirmation, cliquez sur <strong>"Ajouter l'extension"</strong></div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>L'extension est installée ! Son icône apparaît en haut à droite de votre navigateur</div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">5</div>
+                <div><strong>Facultatif :</strong> Épinglez l'extension en cliquant sur l'icône puzzle 🧩 puis sur la punaise 📌</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>💡 Conseil de pro</h3>
+            <p>Installez ces 5 outils pour transformer complètement votre expérience web et multimédia !</p>
+            <p>Plus de publicités, moins de fatigue oculaire, téléchargements simplifiés, accès aux anciens contenus Flash et téléchargement de vidéos éducatives.</p>
+            <br>
+            <p><strong>Partagez cette page avec vos collègues enseignants ! 🎓</strong></p>
+        </div>
+    </div>
+</body>
+</html>

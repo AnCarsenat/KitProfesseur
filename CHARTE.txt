@@ -1,0 +1,23 @@
+
+📜 CHARTE D’UTILISATION
+
+Usage prévu
+Ce script est conçu uniquement pour aider les professeurs à installer facilement des logiciels gratuits, utiles et couramment utilisés.
+Il ne doit pas être utilisé à des fins commerciales ou malveillantes.
+
+Responsabilité
+L’auteur (Antoine Carsenat) n’est pas responsable en cas de mauvaise utilisation du logiciel, de problèmes liés aux installations, ou d’éventuels contenus malicieux présents sur des sites externes (par exemple GitHub ou autres).
+Chaque utilisateur reste responsable de ses actions et de son respect de la législation en vigueur.
+
+Sources et téléchargements
+La plupart des installations passent par winget (gestionnaire officiel Windows) ou redirigent vers les sites officiels (VLC, 7-Zip, PDF24, etc.).
+Pour certains logiciels (comme Media Downloader), le téléchargement se fait via GitHub : l’auteur du script ne peut pas garantir l’absence de modifications ultérieures par des tiers.
+
+Respect de la loi
+Certains outils (ex. Media Downloader) permettent de télécharger des vidéos. Ces fonctionnalités doivent être utilisées uniquement dans un cadre légal (contenu libre de droits, éducatif, ou personnel).
+L’utilisateur s’engage à respecter les droits d’auteur et à ne pas encourager le piratage.
+
+Engagement de l’utilisateur
+En exécutant ce script, vous acceptez cette charte et reconnaissez que vous restez pleinement responsable de vos choix et de vos installations.
+
+Rédigé avec l'aide de ChatGPT
